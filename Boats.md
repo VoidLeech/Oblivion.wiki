@@ -92,4 +92,4 @@ public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinit
 }
 ```
 
-6. Add your textures to `assets/mod_id/textures/entity/boat` and `assets/mod_id/textures/entity/chest_boat`, each just the name of your wood as defined in your enum, i.e. example_1.png.
+6. Add your textures to `assets/mod_id/textures/entity/boat/` and `assets/mod_id/textures/entity/chest_boat/`, each just the name of your wood as defined in your enum, i.e. example_1.png.
