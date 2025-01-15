@@ -19,4 +19,4 @@ public static void onClientSetup(FMLClientSetupEvent event){
 3. Register your blocks as normal (DeferredRegister+RegistryObject), using the provided Oblivion{Type}SignBlock classes, passing your WoodType.  
 And register items as normal with the vanilla SignItem and HangingSignItem classes.
 
-4. Add your textures to `assets/mod_id/textures/entity/signs/` and `assets/mod_id/textures/entity/signs/hanging/`, each just the name of your WoodType, i.e. example.png
+4. Add your textures to `assets/mod_id/textures/entity/signs/`, `assets/mod_id/textures/entity/signs/hanging/`, and `assets/mod_id/textures/gui/hanging_signs/` each just the name of your WoodType, i.e. example.png
