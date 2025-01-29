@@ -48,4 +48,4 @@ and block models for `example_sign` and `example_hanging_sign`:
   }
 }
 ```
-For texture, vanilla uses planks for normal signs, and stripped logs for hanging signs, except for bamboo where it still uses signs.
+For texture, vanilla uses planks for normal signs, and stripped logs for hanging signs, except for bamboo where it still uses planks.
