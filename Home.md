@@ -8,26 +8,10 @@ If you need access to the common artifact (3.0.0+), continue reading this sectio
 ```gradle
 repositories {
   ivy {
-        name "VoidLeech Forge Releases"
+        name "VoidLeech Releases"
         url 'https://github.com/'
         patternLayout {
-            artifact "/[organisation]/[module]/releases/download/forge-${minecraft_version}-${oblivion_version}/[revision].jar"
-        }
-        metadataSources { artifact() }
-    }
-  ivy {
-        name "VoidLeech Fabric Releases"
-        url 'https://github.com/'
-        patternLayout {
-            artifact "/[organisation]/[module]/releases/download/fabric-${minecraft_version}-${oblivion_version}/[revision].jar"
-        }
-        metadataSources { artifact() }
-    }
-  ivy {
-        name "VoidLeech Common Releases"
-        url 'https://github.com/'
-        patternLayout {
-            artifact "/[organisation]/[module]/releases/download/common-${minecraft_version}-${oblivion_version}/[revision].jar"
+            artifact "/[organisation]/[module]/releases/download/${minecraft_version}-${oblivion_version}/[revision].jar"
         }
         metadataSources { artifact() }
     }
