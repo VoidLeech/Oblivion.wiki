@@ -1,21 +1,21 @@
 To create Boats using Oblivion, follow these steps.  
-Your dependency on Oblivion should be BEFORE.
 
 1. Create an Enum containing your wood types. This enum should implement OblivionBoatType AND call `initOBT()`:
 
 ```java
 public enum ExampleBoatType implements OblivionBoatType {
 
-  EXAMPLE_1(YourBlocks.EXAMPLE_1_PLANKS.get(), "example_1", YourItems.EXAMPLE_1_RAFT, YourItems.EXAMPLE_1_CHEST_RAFT, true),
-  EXAMPLE_2(YourBlocks.EXAMPLE_2_PLANKS.get(), "example_2", YourItems.EXAMPLE_2_BOAT, YourItems.EXAMPLE_2_CHEST_BOAT, false);
+  // Fabric: Important that you do not simplify the lamdba away. You need the BoatType in the item definition, and also the item supplier in the BoatType definition. Simplifying it away means that this definition would have the supplier be null.
+  EXAMPLE_1(YourBlocks.EXAMPLE_1_PLANKS, "example_1", () -> YourItems.EXAMPLE_1_RAFT.get(), () -> YourItems.EXAMPLE_1_CHEST_RAFT.get(), true),
+  EXAMPLE_2(YourBlocks.EXAMPLE_2_PLANKS, "example_2", () -> YourItems.EXAMPLE_2_BOAT.get(), () -> YourItems.EXAMPLE_2_CHEST_BOAT.get(), false);
 
   private final String name;
   private final Supplier<? extends OblivionBoatItem> boat;
   private final Supplier<? extends OblivionBoatItem> chestBoat;
   private final boolean usesRaftModel;
-  private final Block planks;
+  private final Supplier<? extends Block> planks;
 
-  ExampleBoatType(Block planks, String name, Supplier<? extends OblivionBoatItem> boat, Supplier<? extends OblivionBoatItem> chestBoat, boolean usesRaftModel) {
+  ExampleBoatType(Supplier<? extends Block> planks, String name, Supplier<? extends OblivionBoatItem> boat, Supplier<? extends OblivionBoatItem> chestBoat, boolean usesRaftModel) {
       this.name = name;
       this.boat = boat;
       this.chestBoat = chestBoat;
@@ -31,7 +31,7 @@ public enum ExampleBoatType implements OblivionBoatType {
 
   @Override
   public String getNamespace() {
-      return MOD_ID;
+      return TemplateMod.MOD_ID;
   }
 
   @Override
@@ -51,23 +51,12 @@ public enum ExampleBoatType implements OblivionBoatType {
 
   @Override
   public Block getPlanks() {
-      return planks;
+      return planks.get();
   }
 }
 ```
 
-2. Register your boat items as normal (DeferredRegister+RegistryObject), using the provided OblivionBoatItem, passing one of your enum's values.
-
-3. In your ClientModEvents (or similar), register your enum:
-```java
-@SubscribeEvent
-public static void onClientSetup(FMLClientSetupEvent event)
-{
-    OblivionBoatRenderer.registerBoatResources(ExampleBoatType.class, MOD_ID);
-}
-```
-
-4. Create ModelLayers for your wood types (Dist.Client only):
+2. On the Client side only, create ModelLayers for your wood types:
 ```java
 public class ExampleModelLayers {
   public static final ModelLayerLocation EXAMPLE_1_RAFT_LAYER = new ModelLayerLocation(
@@ -81,14 +70,43 @@ public class ExampleModelLayers {
 }
 ```
 
-5. In your ClientModEvents (or similar), register the models, using Raft(Chest)Model for any wood types you've declared to use the Raft model, and Boat(Chest)Model otherwise:
+3. Register your items as you normally would on your platform, using the provided OblivionBoatItem class, passing an enum entry from your OblivionBoatType.
+
+4. In your Client Initialization code, register your enum with Oblivion:
 ```java
+// Forge
 @SubscribeEvent
-public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinitions event){
-  event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_1_RAFT_LAYER, RaftModel::createBodyModel);
-  event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_1_CHEST_RAFT_LAYER, ChestRaftModel::createBodyModel);
-  event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_2_BOAT_LAYER, BoatModel::createBodyModel);
-  event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_2_CHEST_BOAT_LAYER, ChestBoatModel::createBodyModel);
+public static void onClientSetup(FMLClientSetupEvent event)
+{
+    OblivionBoatRenderer.registerBoatResources(ExampleBoatType.class, MOD_ID);
+}
+
+// Fabric
+public void onInitializeClient()
+{
+    OblivionBoatRenderer.registerBoatResources(ExampleBoatType.class, MOD_ID);
+}
+```
+
+5. In your Client Initialization code, register the models, using Raft(Chest)Model for any wood types you've declared to use the Raft model, and Boat(Chest)Model otherwise:
+```java
+// Forge
+@SubscribeEvent
+public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinitions event)
+{
+    event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_1_RAFT_LAYER, RaftModel::createBodyModel);
+    event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_1_CHEST_RAFT_LAYER, ChestRaftModel::createBodyModel);
+    event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_2_BOAT_LAYER, BoatModel::createBodyModel);
+    event.registerLayerDefinition(ExampleModelLayers.EXAMPLE_2_CHEST_BOAT_LAYER, ChestBoatModel::createBodyModel);
+}
+
+// Fabric
+public void onInitializeClient()
+{
+    EntityModelLayerRegistry.registerModelLayer(ExampleModelLayers.EXAMPLE_1_RAFT_LAYER, RaftModel::createBodyModel);
+    EntityModelLayerRegistry.registerModelLayer(ExampleModelLayers.   EXAMPLE_1_CHEST_RAFT_LAYER, ChestRaftModel::createBodyModel);
+    EntityModelLayerRegistry.registerModelLayer(ExampleModelLayers.EXAMPLE_2_BOAT_LAYER, BoatModel::createBodyModel);
+    EntityModelLayerRegistry.registerModelLayer(ExampleModelLayers.EXAMPLE_2_CHEST_BOAT_LAYER, ChestBoatModel::createBodyModel);
 }
 ```
 
