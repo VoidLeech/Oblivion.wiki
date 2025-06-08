@@ -8,7 +8,7 @@ If you need access to the common artifact (3.0.0+), continue reading this sectio
 ```gradle
 repositories {
   ivy {
-        name "VoidLeech Releases"
+        name "Oblivion Releases"
         url 'https://github.com/'
         patternLayout {
             artifact "/[organisation]/[module]/releases/download/${minecraft_version}-${oblivion_version}/[revision].jar"

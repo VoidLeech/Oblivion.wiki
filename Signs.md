@@ -8,7 +8,7 @@ public static final WoodType EXAMPLE = WoodType.register(new WoodType(MOD_ID + "
 2. In your Client Initialization code, add your wood type for rendering:
 ```java
 // Forge
-@SubscribeEvent
+@SubscribeEvent // Or add as listener on the Mod bus
 public static void onClientSetup(FMLClientSetupEvent event)
 {
   event.enqueueWork(() -> {
